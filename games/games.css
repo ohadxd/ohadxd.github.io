@@ -64,10 +64,13 @@
 
 .game-cover {
   display: block;
+  aspect-ratio: 902 / 508;
 }
 
-.game-cover img {
+.game-cover > img {
+  position: static;
   display: block;
+  max-width: 100%;
   width: 100%;
   height: 100%;
   object-fit: cover;
