@@ -1,0 +1,40 @@
+.games-page {
+  padding-block-start: 2rem;
+}
+
+.game-card .lesson-cta {
+  display: flex;
+}
+
+.game-credit {
+  display: block;
+  margin-block: .75rem 1rem;
+  font-size: .8rem;
+}
+
+.game-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.game-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-block-end: 1rem;
+}
+
+.game-toolbar h1 {
+  margin: 0;
+}
+
+.rabbit-game {
+  display: block;
+  width: 100%;
+  height: clamp(450px, 74dvh, 800px);
+  border: 0;
+  border-radius: 1rem;
+  background: #fff;
+}
