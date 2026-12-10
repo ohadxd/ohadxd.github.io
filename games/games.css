@@ -17,26 +17,49 @@
   text-decoration: underline;
 }
 
-.game-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  margin-block-end: 1rem;
+.rabbit-screen {
+  margin: 0;
+  background: #fff;
 }
 
-.game-toolbar h1 {
-  margin: 0;
+.rabbit-stage {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .rabbit-game {
   display: block;
   width: 100%;
-  height: clamp(450px, 74dvh, 800px);
+  height: 100%;
   border: 0;
-  border-radius: 1rem;
+}
+
+.rabbit-close {
+  position: absolute;
+  z-index: 1;
+  top: max(.75rem, env(safe-area-inset-top));
+  right: max(.75rem, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
   background: #fff;
+  color: #12378c;
+  font: 700 2rem/1 system-ui, sans-serif;
+  text-decoration: none;
+  box-shadow: 0 2px 10px #132f5240;
+}
+
+.rabbit-close:hover {
+  background: #e3edff;
+}
+
+.rabbit-close:focus-visible {
+  outline: 3px solid #12378c;
+  outline-offset: 2px;
 }
 
 .game-cover {
