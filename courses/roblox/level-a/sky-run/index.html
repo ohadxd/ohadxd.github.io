@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מרוץ העננים | יוצרים משחק בבלוקים</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf5fb;color:#202447;font:18px/1.55 Arial,sans-serif}
+main{max-width:910px;margin:auto;padding:20px}
+header{background:#232449;border-radius:24px;position:relative;overflow:hidden;color:#fff;padding:26px 32px}
+h1,h2,p{margin:0 0 10px}
+h1{font-size:clamp(32px,6vw,48px);letter-spacing:-1.4px;line-height:1.2}
+header b{color:#55e9d1;font-size:15px}
+header p{max-width:65%;margin:0}
+.scene{position:absolute;left:6%;bottom:25%;transform:rotate(-6deg)}
+.land{display:block;background:#5be6c6;width:144px;height:26px;border-radius:50%;box-shadow:0 8px #248e94,0 15px #574ab8,0 19px #9d90fb}
+.coin{display:block;width:53px;height:53px;background:#ffe47e;border:6px solid #ffbb21;border-radius:50%;box-shadow:6px 0 #ec822c;color:#cb630a;font:34px/41px Arial;text-align:center;margin:0 auto 12px}
+.scene:before,.scene:after{content:"✦";position:absolute;color:#fff2a8;font-size:23px;top:19px}
+.scene:before{left:10px;top:0}
+nav{display:flex;flex-wrap:wrap;gap:7px;padding:17px 0}
+button{font:bold 17px Arial;cursor:pointer;background:#fff;border:1px solid #cad5e8;color:#353568;min-height:45px;padding:10px 15px;border-radius:15px}
+button:focus-visible,summary:focus-visible{outline:4px solid #d26c06;outline-offset:3px}
+nav button{flex:auto}
+button[aria-current=step],.go{background:#5042c6;color:white;border-color:#5042c6}
+button:hover{box-shadow:0 2px 0 #4e56a8}
+article{border-radius:22px;background:white;padding:24px 30px;box-shadow:0 6px 20px #3b4f7110;margin-bottom:14px}
+h2{font-size:28px;line-height:1.25}
+h3{font-size:20px;margin:18px 0 8px}
+ol{margin:12px 0;padding-right:24px}
+li{padding:3px}
+small{color:#545587;font-size:16px;font-weight:bold}
+code,bdi{font:bold .94em Arial;direction:ltr;unicode-bidi:isolate}
+.sheet{border-radius:16px;background-color:#222336;background-image:radial-gradient(#42435b 1px,transparent 1px);background-size:19px 19px;padding:21px;color:white;margin:15px 0;overflow-x:auto}
+.event{background:#995222;border-radius:15px 12px 12px 6px;padding:6px 0 14px;width:max-content;min-width:200px}
+.event strong{display:block;padding:2px 17px 7px}
+.inside{border-radius:0 10px 10px 0;background:#222336;margin-right:18px;padding:0 0 0 18px}
+.command{background:#ab3aab;border-radius:9px;padding:7px 12px;box-shadow:inset 0 -3px #0002;font-weight:bold;width:max-content;min-width:145px}
+.prop{background:#3264af}
+.value{background:#643997;display:inline-block;padding:0 12px;border-radius:22px;box-shadow:inset 0 0 0 2px #ffffff60}
+.n{background:#f0f4ff;color:#1c2d53}
+.bool{background:#136a65}
+.check{border-radius:13px;padding:12px 16px;background:#dcf8ee;color:#105b50}
+details{margin:12px 0 0}
+summary{cursor:pointer;font-weight:bold;color:#483cb7}
+details p{padding:8px 16px;margin:0}
+footer{display:flex;justify-content:space-between;gap:8px;align-items:center}
+progress{width:110px;accent-color:#218373}
+@media(max-width:620px){main{padding:10px}article,header{padding:19px}.scene{display:none}header p{max-width:100%}.sheet{padding:13px}.event{font-size:16px}progress{width:60px}}
+@media print{article[hidden]{display:block}nav,footer,.scene{display:none}article{break-inside:avoid;padding:13px;box-shadow:none}body{font-size:15px;background:white}header{background:white;color:#111}*{print-color-adjust:exact}details p{display:block}}
+</style>
+<main>
+<a href="/courses/roblox/level-a/" style="display:inline-block;margin-bottom:8px">חזרה לרמה א</a>
+<header>
+<div class="scene" aria-hidden="true"><span class="coin">◆</span><span class="land"></span></div>
+<b>בלוקים למתחילים &nbsp; / &nbsp; משחק ראשון</b>
+<h1>מרוץ העננים</h1>
+<p>שלושה מטבעות, שני דגלים ושער אחד. בואו נבנה את המסלול ונשבור את השיא שלנו!</p>
+</header>
+<section style="padding:14px 18px;background:white;border-radius:16px;margin-top:12px">
+<div style="display:flex;flex-wrap:wrap;gap:12px 22px;font-weight:bold">
+<a href="/assets/roblox/level-a/sky-run/SkyRun.rbxl" download>הורדת המשחק המוכן</a>
+<a href="/assets/roblox/level-a/sky-run/SkyRun-Practice.rbxl" download>הורדת מפת התרגול</a>
+<a href="/assets/roblox/BlockLuaGuided.rbxmx" download>הורדת תוסף BlockLua</a>
+</div>
+<details id="install"><summary>איך מתקינים את התוסף ב־Windows?</summary>
+<p>בקשו עזרה ממבוגר. הורידו את התוסף וסגרו את סטודיו. בסייר הקבצים הדביקו בשורת הכתובת <bdi>%LOCALAPPDATA%\Roblox\Plugins</bdi> ולחצו על מקש האישור. העבירו לתיקייה את הקובץ <bdi>BlockLuaGuided.rbxmx</bdi> ופתחו מחדש את סטודיו. אם כבר מותקנת גרסה קודמת, שמרו גיבוי מחוץ לתיקייה לפני ההחלפה.</p></details>
+</section>
+<nav aria-label="שלבי המשחק"></nav>
+<article data-name="משחקים">
+<small>חימום</small>
+<h2>קודם משחקים סיבוב</h2>
+<ol>
+<li>פתחו ב־<bdi>Roblox Studio</bdi> את <bdi>SkyRun.rbxl</bdi> ולחצו על המשולש ▶ או על <bdi>F5</bdi>. המשחק המוכן עובד גם בלי תוסף.</li>
+<li>התקדמו עם <bdi>W</bdi>, זוזו לצדדים עם <bdi>A</bdi> ו־<bdi>D</bdi> וקפצו עם מקש הרווח. קפצו מעל הפס האדום ועברו דרך שלושת המטבעות.</li>
+<li>עברו ליד הדגלים. נסו ליפול אחרי הדגל הראשון וגלו איפה הדמות חוזרת.</li>
+<li>לחצו על השער הסגול. עברו את קו המשבצות ולחצו על <b>עוד סיבוב</b>.</li>
+</ol>
+<p class="check"><b>אתגר בלשים</b> &nbsp; מה קרה כשדרכתם על החצים הכחולים? איך פתחתם את השער?</p>
+<details><summary>חסר מטבע?</summary><p>בקו הסיום המשחק יחזיר אתכם לאי של המטבע החסר. לכו ישר דרך המטבע והמשיכו במסלול.</p></details>
+</article>
+<article data-name="מתכוננים">
+<small>סדנת בנייה</small>
+<h2>פותחים את שולחן העבודה</h2>
+<p>המפה, המטבעות, הדגלים והשעון כבר מוכנים. אתם תתכנתו את הלבה, את המהירות ואת השער.</p>
+<ol>
+<li>עצרו את המשחק עם <bdi>Shift + F5</bdi>. פתחו את <bdi>SkyRun-Practice.rbxl</bdi> ושמרו עותק בשם משלכם.</li>
+<li>פתחו את התוסף <bdi>BlockLua</bdi> ובחרו <b>מתחילים</b>. פתחו את חלון הסייר <bdi>Explorer</bdi>.</li>
+<li>פתחו לפי הסדר את <bdi>Workspace</bdi> ← <bdi>SkyRun</bdi> ← <b>בונים כאן</b> ← <b>1 לבה</b>. לחצו פעם אחת על התסריט <b>בלוקים</b> שבתוכו.</li>
+<li>לפני כל בדיקה לחצו על <b>שמירה</b> בתוסף ושמרו את הקובץ עם <bdi>Ctrl + S</bdi>. עצרו את המשחק לפני שתשנו בלוקים.</li>
+</ol>
+<p class="check">רואים דף ריק? מצוין. לכל אחד משלושת החפצים יש דף משלו בשם <b>בלוקים</b>.</p>
+<details><summary>אין דף בלוקים?</summary><p>בדקו שהתוסף מותקן ופתוח. בסייר לחצו על התסריט שמתחת לחפץ ולא על החפץ עצמו. את הדף המלא לדוגמה אפשר למצוא באותו מקום בקובץ המוכן.</p></details>
+</article>
+<article data-name="לבה">
+<small>משימה 1 &nbsp; / &nbsp; אירוע ופעולה</small>
+<h2>מה קורה כשדורכים על לבה?</h2>
+<p>עבדו על התסריט <b>בלוקים</b> שבתוך <b>1 לבה</b>.</p>
+<ol>
+<li>מקטגוריית <b>אירועים</b> גררו <b>כשדמות נוגעת בי</b>. בחרו את הגרסה בלי המתנה.</li>
+<li>מקטגוריית <b>דמות</b> גררו <b>אפס חיים</b> לתוך הפתח של האירוע. הדמות שנגעה בלבה נבחרת אוטומטית.</li>
+</ol>
+<div class="sheet"><div class="event"><strong>כשדמות נוגעת בי</strong><div class="inside"><div class="command">אפס חיים</div></div></div></div>
+<p class="check"><b>שמרו ובדקו.</b> לכו על הפס האדום. חזרתם להתחלה? עכשיו קפצו מעליו והמשיכו למטבע הראשון.</p>
+<details><summary>הדמות לא חוזרת?</summary><p>בדקו שבלוק החיים נמצא בתוך הבלוק הכתום. אם תזיזו את הבלוק הכתום, שניהם צריכים לזוז יחד.</p></details>
+</article>
+<article data-name="מהירות">
+<small>משימה 2 &nbsp; / &nbsp; משנים מספר</small>
+<h2>הופכים חצים למאיץ</h2>
+<ol>
+<li>עצרו ובחרו את <b>בלוקים</b> שבתוך <b>2 מהירות</b>. גררו שוב <b>כשדמות נוגעת בי</b>.</li>
+<li>הכניסו לתוכו <b>מהירות הליכה</b> מקטגוריית <b>דמות</b>.</li>
+<li>מקטגוריית <b>חשבון</b> גררו <b>מספר</b> למקום של המהירות. כתבו <bdi>24</bdi> ולחצו על מקש האישור.</li>
+</ol>
+<div class="sheet"><div class="event"><strong>כשדמות נוגעת בי</strong><div class="inside"><div class="command">מהירות הליכה &nbsp; <span class="value n">24</span></div></div></div></div>
+<p class="check"><b>שמרו ובדקו.</b> אחרי הדגל הראשון דרכו על החצים הכחולים. נסו לקפוץ לאי הבא. מרגישים את השינוי?</p>
+<details><summary>ניסוי קטן</summary><p>המהירות הרגילה היא 16. נסו 20 במקום 24. באיזו מהירות קל יותר לנחות על האי הצר?</p></details>
+</article>
+<article data-name="שער">
+<small>משימה 3 &nbsp; / &nbsp; שתי פעולות ברצף</small>
+<h2>לחיצה אחת פותחת את השער</h2>
+<ol>
+<li>עצרו ובחרו <b>בלוקים</b> בתוך <b>3 שער</b>. הפעם גררו <b>כשלוחצים עליי</b> מתוך <b>אירועים</b>.</li>
+<li>גררו <b>התנגשות</b> מתוך <b>חפצים</b> לתוך האירוע. לחפץ הכניסו <b>אני</b> מתוך <b>חפצים</b>. לערך הכניסו <b>שקר</b> מתוך <b>בקרה</b>. עכשיו אפשר לעבור דרך השער.</li>
+<li>חברו מתחת לפעולה הראשונה <b>שקיפות</b> מתוך <b>מראה</b>. הכניסו שוב <b>אני</b> ואז <b>מספר</b> מתוך <b>חשבון</b> וכתבו <bdi>0.8</bdi>.</li>
+</ol>
+<div class="sheet"><div class="event"><strong>כשלוחצים עליי</strong><div class="inside">
+<div class="command prop"><span class="value">אני</span> התנגשות = <span class="value bool">שקר</span></div>
+<div class="command prop"><span class="value">אני</span> שקיפות = <span class="value n">0.8</span></div>
+</div></div></div>
+<p class="check"><b>שמרו ובדקו.</b> עמדו ליד השער ולחצו עליו. הוא נעשה שקוף ואפשר לעבור דרכו. המשיכו עד קו המשבצות.</p>
+<details><summary>מי זה ״אני״?</summary><p>כאן התסריט נמצא בתוך השער, ולכן ״אני״ הוא השער עצמו. השקיפות משנה את מה שרואים. ההתנגשות קובעת אם אפשר לעבור.</p></details>
+</article>
+<article data-name="מנצחים">
+<small>קו הסיום</small>
+<h2>מוכנים לתת לחבר לשחק?</h2>
+<p>תנו לחבר או לחברה לשחק בלי לגלות את הפתרון. סמנו יחד מה עבד.</p>
+<div id="tests">
+<label><input type="checkbox"> הלבה מחזירה להתחלה ואפשר לקפוץ מעליה.</label><br>
+<label><input type="checkbox"> נפילה אחרי דגל מחזירה אליו ושומרת את המטבעות.</label><br>
+<label><input type="checkbox"> דריכה על החצים הכחולים מגבירה את המהירות.</label><br>
+<label><input type="checkbox"> לחיצה על השער מאפשרת לעבור דרכו.</label><br>
+<label><input type="checkbox"> אחרי שלושה מטבעות וקו הסיום מופיע זמן הסיבוב.</label><br>
+<label><input type="checkbox"> ״עוד סיבוב״ מחזיר להתחלה עם אפס מטבעות ושומר את השיא.</label>
+</div>
+<p class="check" id="report" role="status">בדקו את כל ששת הדברים ושמרו את המשחק שלכם.</p>
+<details><summary>אתגר ליוצרים</summary><p>נסו להוסיף לאירוע המהירות בלוק <b>המתן</b> מתוך <b>בקרה</b> עם המספר 3. מתחתיו הוסיפו <b>מהירות הליכה</b> עם המספר 16. מה קורה עכשיו אחרי שלוש שניות?</p></details>
+</article>
+<footer hidden><button id="back">חזרה</button><progress value="1" max="6" aria-label="התקדמות"></progress><button class="go" id="next">ממשיכים</button></footer>
+</main>
+<script>
+const pages = [...document.querySelectorAll('article')];
+const buttons = pages.map((page,i)=>{
+  const b = document.createElement('button');
+  b.textContent = page.dataset.name;
+  b.onclick = () => show(i);
+  document.querySelector('nav').append(b);
+  return b;
+});
+let at = 0;
+function show(i, navigate=true){
+  at = i;
+  pages.forEach((p,n)=>{
+    p.hidden = i!==n;
+    buttons[n].setAttribute('aria-current',i===n?'step':'false');
+  });
+  document.querySelector('#back').disabled = i===0;
+  document.querySelector('#next').textContent = i===pages.length-1?'להתחלה':'ממשיכים';
+  document.querySelector('progress').value = i+1;
+  if(navigate) location.hash = String(i+1);
+  window.scrollTo(0,0);
+}
+function current(){
+  if(location.hash==='#install'){
+    document.querySelector('#install').open=true;
+    show(0,false);
+    return;
+  }
+  const i = Number(location.hash.slice(1))-1;
+  show(Number.isInteger(i)&&pages[i]?i:0,false);
+}
+window.addEventListener('hashchange',current);
+document.querySelector('#back').onclick = ()=>show(Math.max(0,at-1));
+document.querySelector('#next').onclick = ()=>show((at+1)%pages.length);
+document.querySelector('footer').hidden=false;
+document.querySelector('#tests').onchange = ()=>{
+  const n = document.querySelectorAll('input:checked').length;
+  document.querySelector('#report').textContent = n===6?'הצלחתם! יש לכם משחק שלם. שמרו אותו בשם משלכם.':'עברתם '+n+' מתוך 6 בדיקות';
+};
+current();
+</script>
+</html>
